@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ekran E-03 — Dönemlik Beyan ve Kalem Girişi | KarbonTakip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'petrol-green': '#0F4C5C',
+        'slate-ground': '#F8FAFC',
+        'emerald-accent': '#059669',
+        'emerald-teal': '#0F766E',
+        'primary-10': '#001F28',
+        'primary-20': '#003542',
+        'primary-30': '#114D5D',
+        'primary-90': '#B6EBFE',
+        'primary-95': '#DCF5FF',
+        'secondary-40': '#006C4A',
+        'secondary-95': '#BEFFDC',
+        'neutral-10': '#0B1C30',
+        'neutral-30': '#38485D',
+        'neutral-50': '#68788F',
+        'neutral-variant-90': '#DCE4E7',
+        'light-primary': '#0F4C5C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCF5FF',
+        'light-on-primary-container': '#001F28',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BEFFDC',
+        'light-on-secondary-container': '#002114',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#38485D',
+        'light-outline': '#68788F',
+        'light-outline-variant': '#DCE4E7',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left 220px Dark Petrol Navigation Sidebar -->
+    <aside style="width: 220px; min-width: 220px;" class="shrink-0 min-h-[1024px] bg-light-primary text-light-on-primary flex flex-col justify-between border-r border-primary-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs pt-gutter-xs pb-gutter-sm border-b border-primary-30">
+          <div class="w-8 h-8 rounded bg-emerald-teal flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path>
+              <path d="M12 6.5V17.5" stroke="#68DBA9" stroke-width="1.75" stroke-linecap="round"></path>
+              <path d="M12 12L16.5 9.5" stroke="#68DBA9" stroke-width="1.75" stroke-linecap="round"></path>
+              <circle cx="12" cy="12" r="2" fill="#FFFFFF"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">KarbonTakip</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-90">Anadolu Metal A.Ş.</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Ana gezinme" class="flex flex-col gap-gutter-xs">
+          <a href="E-02-ana-panel.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-primary-95 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-90">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Ana Panel</span>
+          </a>
+
+          <a href="E-03-beyan-giris.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded bg-emerald-teal text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-90">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-lg">Beyan Girişi</span>
+          </a>
+
+          <a href="E-04-dogrulama-onay.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-primary-95 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-90">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Doğrulama Kuyruğu</span>
+          </a>
+
+          <a href="E-05-skdm-rapor.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-primary-95 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-90">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assessment</span>
+            <span data-design-text-token="label-lg">SKDM Raporları</span>
+          </a>
+
+          <a href="E-06-tesis-katsayi.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2.5 rounded text-primary-95 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-90">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">factory</span>
+            <span data-design-text-token="label-lg">Tesis ve Katsayılar</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-primary-30 flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs text-primary-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ISO 14064 &amp; SKDM</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-95">Ekran E-03</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar with Breadcrumb -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <nav aria-label="İçerik haritası" class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ana Panel</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">&gt;</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Beyan Girişi</span>
+          </nav>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Dönemlik Beyan ve Kalem Girişi</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-light-outline-variant">
+            <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">person</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Ahmet Yılmaz</span>
+              <span data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-xs py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">VERI_SORUMLUSU</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Status Feedback Banner (Dynamic) -->
+        <div id="page-feedback" role="status" hidden class="rounded-lg bg-light-secondary-container border border-light-secondary px-gutter-lg py-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-on-secondary-container shrink-0" aria-hidden="true">check_circle</span>
+          <span id="page-feedback-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-secondary-container"></span>
+        </div>
+
+        <!-- Top Metadata Card: Birim, Dönem, Son Teslim, Durum -->
+        <section aria-label="Beyan Üst Bilgileri" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-end">
+            <!-- Read-only birim_adi -->
+            <div class="lg:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">birim_adi (Salt Okunur)</span>
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-2 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">factory</span>
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Döküm ve Metal İşleme Tesisi</span>
+              </div>
+            </div>
+
+            <!-- donem_yil & donem_ay selectors -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="donem-yil" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">donem_yil / donem_ay</label>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <select id="donem-yil" name="donem_yil" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                </select>
+                <select id="donem-ay" name="donem_ay" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-2 font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+                  <option value="11" selected>11</option>
+                  <option value="10">10</option>
+                  <option value="12">12</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- son_teslim_tarihi -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">son_teslim_tarihi</span>
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-2 flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">event</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">05.12.2026</span>
+              </div>
+            </div>
+
+            <!-- durum badge -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">durum</span>
+              <div class="py-1.5">
+                <span id="declaration-status-badge" data-design-text-token="label-lg" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full whitespace-nowrap bg-light-surface-container text-light-on-surface font-label text-label-lg">
+                  <span class="w-2 h-2 rounded-full bg-light-outline" aria-hidden="true"></span>
+                  Taslak
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Line Item Entry Form Card -->
+        <section aria-labelledby="item-form-title" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="item-form-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Kalem Ekleme Formu</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Emisyon kategorisini seçip tüketim miktarı ve kanıt belge numarasını girin; tCO2e değeri otomatik hesaplanır.</p>
+            </div>
+          </header>
+
+          <form id="line-item-form" class="flex flex-col gap-gutter-md" novalidate>
+            <!-- Row 1: Category Selector + Read-only Factor Specs -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+              <label class="lg:col-span-4 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">kategori_adi</span>
+                <select id="kategori-adi" name="kategori_adi" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+                  <option value="dogal_gaz" selected>Doğal Gaz Yakma (Fırın ve Kazanlar)</option>
+                  <option value="elektrik">Şebeke Elektriği Tüketimi</option>
+                  <option value="motorin">Motorin (Tesis İçi Forklift ve Jeneratör)</option>
+                  <option value="kok_komuru">Kok Kömürü (İndirgeyici / Ergitme)</option>
+                </select>
+              </label>
+
+              <!-- Read-only category metadata boxes -->
+              <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">kapsam_kodu</span>
+                  <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-2.5">
+                    <span id="meta-kapsam" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">Kapsam-1</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">olcu_birimi</span>
+                  <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-2.5">
+                    <span id="meta-birim" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">Sm³</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">emisyon_katsayisi</span>
+                  <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-2.5">
+                    <span id="meta-katsayi" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">0,00202</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">dogrulama_esigi_tco2</span>
+                  <div class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-2.5">
+                    <span id="meta-esik" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">60,00 tCO2e</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Consumption, Evidence Doc No, Calculated tCO2e, Add Button -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end">
+              <!-- tuketim_miktari -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="lg:col-span-3 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">tuketim_miktari</span>
+                <input id="tuketim-miktari" name="tuketim_miktari" type="number" step="any" min="0" value="62000" placeholder="0" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+              </label>
+
+              <!-- kanit_belge_no -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="lg:col-span-4 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">kanit_belge_no *</span>
+                <input id="kanit-belge-no" name="kanit_belge_no" type="text" required value="DGZ-2026-11-0052" placeholder="Ör. DGZ-2026-11-0052" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-mono text-mono-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+              </label>
+
+              <!-- Auto-calculated hesaplanan_tco2 -->
+              <div class="lg:col-span-3 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">hesaplanan_tco2 (Otomatik)</span>
+                <div class="rounded border border-light-primary bg-light-primary-container px-gutter-md py-2.5 flex items-center justify-between">
+                  <span id="hesaplanan-tco2" data-design-text-token="title-md" class="font-mono text-title-md text-light-on-primary-container tabular-nums">125,24</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">tCO2e</span>
+                </div>
+              </div>
+
+              <!-- Kalem Ekle Button -->
+              <div class="lg:col-span-2">
+                <button id="add-item-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg">Kalem Ekle</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Threshold Exceedance Red Warning Banner (esik_asimi_var) -->
+            <div id="threshold-warning" role="alert" class="rounded bg-light-error-container border border-light-error px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-error shrink-0" aria-hidden="true">warning</span>
+                <span id="threshold-warning-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-error-container">
+                  Eşik Aşımı Uyarısı (esik_asimi_var): Hesaplanan emisyon (125,24 tCO2e), doğrulama eşiğini (60,00 tCO2e) aşıyor. Ek doğrulama kanıtı gerekebilir.
+                </span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-sm bg-light-error text-light-on-error whitespace-nowrap">esik_asimi_var = 1</span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Added Items Table & Summary Footer -->
+        <section aria-labelledby="added-items-title" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <h2 id="added-items-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Eklenen Beyan Kalemleri</h2>
+            <span id="items-count-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-1 rounded bg-light-surface-container-low text-light-on-surface-variant tabular-nums">3 Kalem</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">kategori_adi</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">kapsam_kodu</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">tuketim_miktari</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">emisyon_katsayisi</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">kanit_belge_no</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">hesaplanan_tco2</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Eşik Durumu</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">İşlem</span></th>
+                </tr>
+              </thead>
+              <tbody id="items-tbody" class="divide-y divide-light-outline-variant">
+                <tr data-tco2="96.96" class="hover:bg-light-surface transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Doğal Gaz Yakma (Fırın ve Kazanlar)</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">Kapsam-1</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">48.000 Sm³</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">0,00202</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">DGZ-2026-11-0041</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">96,96 tCO2e</span></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-1 rounded-full whitespace-nowrap bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Normal</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <button type="button" class="remove-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change ease-state-change cursor-pointer" aria-label="Kalemi sil">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-tco2="81.60" class="hover:bg-light-surface transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Şebeke Elektriği Tüketimi</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">Kapsam-2</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">185.455 kWh</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">0,00044</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">ELK-2026-11-0118</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">81,60 tCO2e</span></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-1 rounded-full whitespace-nowrap bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Normal</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <button type="button" class="remove-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change ease-state-change cursor-pointer" aria-label="Kalemi sil">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-tco2="112.40" class="hover:bg-light-surface transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Kok Kömürü (İndirgeyici / Ergitme)</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">Kapsam-1</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">38,10 Ton</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">2,95000</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">KOK-2026-11-0009</span></td>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">112,40 tCO2e</span></td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-1 rounded-full whitespace-nowrap bg-light-error-container text-light-on-error-container font-label text-label-sm">Eşik Aşımı</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right">
+                    <button type="button" class="remove-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change ease-state-change cursor-pointer" aria-label="Kalemi sil">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-light-surface-container-low border-t border-light-outline-variant">
+                  <td colspan="5" class="px-gutter-lg py-gutter-md text-right font-headline text-title-md text-light-on-surface">
+                    <span data-design-text-token="title-md">Toplam Emisyon (tCO2e)</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md text-right font-headline text-headline-md text-light-primary tabular-nums">
+                    <span id="total-tco2-cell" data-design-text-token="headline-md">290,96 tCO2e</span>
+                  </td>
+                  <td colspan="2" class="px-gutter-lg py-gutter-md"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Action Buttons Footer -->
+          <footer class="px-gutter-lg py-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center justify-end gap-gutter-md">
+            <button id="save-draft-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded border border-light-outline text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer">
+              <span data-design-text-token="label-lg">Taslak Kaydet</span>
+            </button>
+
+            <button id="submit-verify-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-emerald-teal text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-teal focus-visible:ring-offset-2 cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Doğrulamaya Gönder</span>
+            </button>
+          </footer>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const CATEGORIES = {
+        dogal_gaz: { name: 'Doğal Gaz Yakma (Fırın ve Kazanlar)', scope: 'Kapsam-1', unit: 'Sm³', factor: 0.00202, threshold: 60 },
+        elektrik: { name: 'Şebeke Elektriği Tüketimi', scope: 'Kapsam-2', unit: 'kWh', factor: 0.00044, threshold: 75 },
+        motorin: { name: 'Motorin (Tesis İçi Forklift ve Jeneratör)', scope: 'Kapsam-1', unit: 'Litre', factor: 0.00268, threshold: 35 },
+        kok_komuru: { name: 'Kok Kömürü (İndirgeyici / Ergitme)', scope: 'Kapsam-1', unit: 'Ton', factor: 2.95, threshold: 80 }
+      };
+
+      const catSelect = document.getElementById('kategori-adi');
+      const qtyInput = document.getElementById('tuketim-miktari');
+      const docInput = document.getElementById('kanit-belge-no');
+      const metaScope = document.getElementById('meta-kapsam');
+      const metaUnit = document.getElementById('meta-birim');
+      const metaFactor = document.getElementById('meta-katsayi');
+      const metaThreshold = document.getElementById('meta-esik');
+      const calcEl = document.getElementById('hesaplanan-tco2');
+      const warningEl = document.getElementById('threshold-warning');
+      const warningText = document.getElementById('threshold-warning-text');
+      const form = document.getElementById('line-item-form');
+      const tbody = document.getElementById('items-tbody');
+      const totalCell = document.getElementById('total-tco2-cell');
+      const countBadge = document.getElementById('items-count-badge');
+      const saveDraftBtn = document.getElementById('save-draft-btn');
+      const submitVerifyBtn = document.getElementById('submit-verify-btn');
+      const pageFeedback = document.getElementById('page-feedback');
+      const pageFeedbackText = document.getElementById('page-feedback-text');
+      const statusBadge = document.getElementById('declaration-status-badge');
+
+      function fmtTR(num, decimals) {
+        return num.toLocaleString('tr-TR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      }
+
+      function updateCalculations() {
+        const cat = CATEGORIES[catSelect.value];
+        if (!cat) return;
+        metaScope.textContent = cat.scope;
+        metaUnit.textContent = cat.unit;
+        metaFactor.textContent = fmtTR(cat.factor, cat.factor < 0.01 ? 5 : 2);
+        metaThreshold.textContent = fmtTR(cat.threshold, 2) + ' tCO2e';
+
+        const qty = parseFloat(qtyInput.value) || 0;
+        const tco2 = qty * cat.factor;
+        calcEl.textContent = fmtTR(tco2, 2);
+
+        if (tco2 > cat.threshold) {
+          warningEl.hidden = false;
+          warningText.textContent = 'Eşik Aşımı Uyarısı (esik_asimi_var): Hesaplanan emisyon (' + fmtTR(tco2, 2) + ' tCO2e), doğrulama eşiğini (' + fmtTR(cat.threshold, 2) + ' tCO2e) aşıyor. Ek doğrulama kanıtı gerekebilir.';
+        } else {
+          warningEl.hidden = true;
+        }
+      }
+
+      function updateTotals() {
+        const rows = tbody.querySelectorAll('tr');
+        let sum = 0;
+        rows.forEach(function (r) {
+          sum += parseFloat(r.getAttribute('data-tco2') || '0');
+        });
+        totalCell.textContent = fmtTR(sum, 2) + ' tCO2e';
+        countBadge.textContent = rows.length + ' Kalem';
+      }
+
+      catSelect.addEventListener('change', updateCalculations);
+      qtyInput.addEventListener('input', updateCalculations);
+
+      tbody.addEventListener('click', function (e) {
+        const btn = e.target.closest('.remove-row-btn');
+        if (!btn) return;
+        const row = btn.closest('tr');
+        if (row) {
+          row.remove();
+          updateTotals();
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const cat = CATEGORIES[catSelect.value];
+        const qty = parseFloat(qtyInput.value) || 0;
+        const doc = docInput.value.trim();
+        if (qty <= 0 || !doc) {
+          pageFeedback.hidden = false;
+          pageFeedbackText.textContent = 'Lütfen geçerli bir tüketim miktarı ve zorunlu kanıt belge numarası (kanit_belge_no) girin.';
+          return;
+        }
+        const tco2 = qty * cat.factor;
+        const isOver = tco2 > cat.threshold;
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-tco2', tco2.toFixed(2));
+        tr.className = 'hover:bg-light-surface transition-colors duration-state-change ease-state-change';
+        tr.innerHTML =
+          '<td class="px-gutter-lg py-gutter-md font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">' + cat.name + '</span></td>' +
+          '<td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">' + cat.scope + '</span></td>' +
+          '<td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">' + fmtTR(qty, 0) + ' ' + cat.unit + '</span></td>' +
+          '<td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums"><span data-design-text-token="mono-sm">' + fmtTR(cat.factor, cat.factor < 0.01 ? 5 : 2) + '</span></td>' +
+          '<td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">' + doc + '</span></td>' +
+          '<td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-light-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">' + fmtTR(tco2, 2) + ' tCO2e</span></td>' +
+          '<td class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-1 rounded-full whitespace-nowrap font-label text-label-sm ' + (isOver ? 'bg-light-error-container text-light-on-error-container' : 'bg-light-secondary-container text-light-on-secondary-container') + '">' + (isOver ? 'Eşik Aşımı' : 'Normal') + '</span></td>' +
+          '<td class="px-gutter-lg py-gutter-md text-right"><button type="button" class="remove-row-btn inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-error transition-colors duration-state-change ease-state-change cursor-pointer" aria-label="Kalemi sil"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button></td>';
+        tbody.appendChild(tr);
+        updateTotals();
+        pageFeedback.hidden = false;
+        pageFeedbackText.textContent = doc + ' numaralı kalem beyan listesine eklendi.';
+      });
+
+      saveDraftBtn.addEventListener('click', function () {
+        pageFeedback.hidden = false;
+        pageFeedbackText.textContent = '2026-11 dönemi beyanı Taslak olarak kaydedildi.';
+      });
+
+      submitVerifyBtn.addEventListener('click', function () {
+        statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full whitespace-nowrap bg-light-warning-container text-light-on-warning-container font-label text-label-lg';
+        statusBadge.textContent = 'İnceleme Bekliyor';
+        pageFeedback.hidden = false;
+        pageFeedbackText.textContent = 'Beyan doğrulama kuyruğuna başarıyla gönderildi.';
+      });
+
+      updateCalculations();
+      updateTotals();
+    })();
+  </script>
+
+
+</body></html>
