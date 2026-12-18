@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KarbonTakip — Etkileşimli Prototip Önizleme</title>
+<style>
+  :root{--primary:#0F4C5C;--emerald:#0F766E;--amber:#D97706;--red:#DC2626;--bg:#F8FAFC;--card:#FFFFFF;--border:#E2E8F0;--text:#0F172A;--muted:#64748B;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Inter,Arial,sans-serif;}
+  body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+  .role-bar{background:#092F3A;color:#E2E8F0;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:8px;}
+  .role-bar button{background:#165E70;color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;margin-left:6px;font-size:12px;font-weight:600;}
+  .role-bar button.active{background:#10B981;}
+  .layout{display:flex;flex:1;}
+  .sidebar{width:230px;background:var(--primary);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px;}
+  .brand{font-size:20px;font-weight:800;margin-bottom:2px;}
+  .subbrand{font-size:11px;color:#99F6E4;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #1E6A7C;}
+  .nav-btn{background:transparent;border:none;color:#CBD5E1;text-align:left;padding:10px 12px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;}
+  .nav-btn:hover{background:#165E70;color:#fff;}
+  .nav-btn.active{background:var(--emerald);color:#fff;}
+  .side-foot{margin-top:auto;padding-top:14px;border-top:1px solid #1E6A7C;font-size:11px;color:#99F6E4;line-height:1.45;}
+  .main{flex:1;padding:24px 28px;max-width:1150px;}
+  .crumb{font-size:12px;color:var(--muted);margin-bottom:14px;font-weight:600;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.05);}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+  .kpi{border-left:4px solid var(--emerald);}
+  .kpi.blue{border-left-color:#0284C7;} .kpi.amber{border-left-color:var(--amber);} .kpi.red{border-left-color:var(--red);}
+  .kpi .lbl{font-size:11px;color:var(--muted);font-weight:600;}
+  .kpi .val{font-size:22px;font-weight:800;margin:6px 0 2px;}
+  .kpi .hint{font-size:11px;font-weight:600;color:var(--emerald);}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px;}
+  th{background:#F1F5F9;text-align:left;padding:9px 10px;color:#475569;font-weight:700;}
+  td{padding:9px 10px;border-bottom:1px solid #F1F5F9;}
+  .badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;}
+  .b-ok{background:#D1FAE5;color:#047857;} .b-rev{background:#FEF3C7;color:#B45309;} .b-inc{background:#DBEAFE;color:#1D4ED8;} .b-err{background:#FEE2E2;color:#DC2626;}
+  .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;}
+  label{display:block;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px;}
+  input,select,textarea{width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:6px;font-size:13px;}
+  .btn{padding:9px 16px;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:12.5px;color:#fff;background:var(--emerald);}
+  .btn:hover{opacity:.92;}
+  .btn.sec{background:#475569;} .btn.amber{background:var(--amber);} .btn.red{background:var(--red);} .btn.sm{padding:4px 9px;font-size:11px;}
+  .alert{padding:10px 14px;border-radius:7px;font-size:12.5px;font-weight:600;margin-top:10px;display:none;}
+  .alert.warn{background:#FEF2F2;color:#B91C1C;border:1px solid #FCA5A5;}
+  .alert.ok{background:#ECFDF5;color:#047857;border:1px solid #6EE7B7;}
+  .screen{display:none;} .screen.active{display:block;}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:10px 0;}
+  .bar-lbl{width:165px;font-size:12px;font-weight:600;text-align:right;}
+  .bar-track{flex:1;background:#F1F5F9;height:20px;border-radius:4px;position:relative;}
+  .bar-fill{height:100%;border-radius:4px;}
+  .link-btn{background:none;border:none;color:var(--primary);font-weight:700;cursor:pointer;text-decoration:underline;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="role-bar">
+  <span><strong>KarbonTakip Etkileşimli Prototip</strong> — Anadolu Metal ve Kalıp Sanayi A.Ş.</span>
+  <div>
+    Hızlı Ekran Geçişi:
+    <button id="t-E01" onclick="go('E01')">E-01 Giriş</button>
+    <button id="t-E02" onclick="go('E02')" class="active">E-02 Ana Panel</button>
+    <button id="t-E03" onclick="go('E03')">E-03 Beyan Girişi</button>
+    <button id="t-E04" onclick="go('E04')">E-04 Doğrulama</button>
+    <button id="t-E05" onclick="go('E05')">E-05 SKDM Rapor</button>
+    <button id="t-E06" onclick="go('E06')">E-06 Katsayılar</button>
+  </div>
+</div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">KarbonTakip</div>
+    <div class="subbrand">AMK Sanayi A.Ş. • SKDM</div>
+    <button class="nav-btn" id="n-E01" onclick="go('E01')">E-01 Giriş Ekranı</button>
+    <button class="nav-btn active" id="n-E02" onclick="go('E02')">E-02 Ana Panel</button>
+    <button class="nav-btn" id="n-E03" onclick="go('E03')">E-03 Beyan Girişi</button>
+    <button class="nav-btn" id="n-E04" onclick="go('E04')">E-04 Doğrulama &amp; Onay</button>
+    <button class="nav-btn" id="n-E05" onclick="go('E05')">E-05 SKDM Raporları</button>
+    <button class="nav-btn" id="n-E06" onclick="go('E06')">E-06 Tesis &amp; Katsayılar</button>
+    <div class="side-foot">
+      <strong>Hazırlayan:</strong><br/>Yağız Eren Çırpılar<br/>Öğrenci No: 2501022035<br/>
+      <a href="stitch/index.html" style="color:#FDE68A;display:inline-block;margin-top:6px;">Google Stitch Sürümünü Aç →</a>
+    </div>
+  </aside>
+  <main class="main">
+    <!-- E-01 -->
+    <section id="E01" class="screen">
+      <div class="crumb">Sistem Girişi (E-01)</div>
+      <div class="card" style="max-width:440px;margin:30px auto;">
+        <h2 style="margin-bottom:6px;">KarbonTakip Giriş</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">ISO 14064 &amp; AB SKDM Kurumsal Emisyon Platformu</p>
+        <div style="margin-bottom:12px;"><label>Kurumsal E-posta (eposta)</label><input id="login-email" value="ahmet.yilmaz@amksanayi.com.tr"/></div>
+        <div style="margin-bottom:16px;"><label>Parola</label><input id="login-pass" type="password" value="••••••••"/></div>
+        <button class="btn" style="width:100%;" onclick="doLogin()">Giriş Yap → Ana Panele Git</button>
+        <div id="e01-msg" class="alert warn"></div>
+      </div>
+    </section>
+
+    <!-- E-02 -->
+    <section id="E02" class="screen active">
+      <div class="crumb">Ana Gösterge Paneli (E-02)</div>
+      <div class="grid4">
+        <div class="card kpi"><div class="lbl">Onaylı Toplam Emisyon</div><div class="val">482,26 tCO₂e</div><div class="hint">5 onaylı dönem beyanı</div></div>
+        <div class="card kpi blue"><div class="lbl">İnceleme Bekleyen</div><div class="val" id="kpi-inc">1 Beyan</div><div class="hint" style="color:#0284C7;">B01 Döküm (2026-11)</div></div>
+        <div class="card kpi amber"><div class="lbl">Revizyon Gereken</div><div class="val">1 Beyan</div><div class="hint" style="color:var(--amber);">B02 CNC (2026-11)</div></div>
+        <div class="card kpi red"><div class="lbl">Eşik Aşımı Uyarısı</div><div class="val">4 Kalem</div><div class="hint" style="color:var(--red);">Öncelikli denetim gerekli</div></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3>Son Dönemlik Emisyon Beyanları</h3>
+          <button class="btn" onclick="go('E03')">+ Yeni Beyan Girişi (E-03)</button>
+        </div>
+        <table>
+          <thead><tr><th>Birim</th><th>Tesis Birimi</th><th>Dönem</th><th>Son Teslim</th><th>Toplam tCO₂e</th><th>Durum</th><th>İşlem</th></tr></thead>
+          <tbody>
+            <tr><td><strong>B01</strong></td><td>Döküm ve Metal İşleme Tesisi</td><td>2026-11</td><td>05.12.2026</td><td><strong>135,22</strong></td><td><span class="badge b-inc" id="st-b5">Incelemede</span></td><td><button class="link-btn" onclick="go('E04')">İncele</button></td></tr>
+            <tr><td><strong>B02</strong></td><td>CNC Kalıp ve Talaşlı İmalat</td><td>2026-11</td><td>05.12.2026</td><td><strong>83,60</strong></td><td><span class="badge b-rev">Revizyon</span></td><td><button class="link-btn" onclick="go('E03')">Düzenle</button></td></tr>
+            <tr><td><strong>B03</strong></td><td>Lojistik ve Sevkiyat Merkezi</td><td>2026-11</td><td>05.12.2026</td><td><strong>48,13</strong></td><td><span class="badge b-ok">Onaylandi</span></td><td><button class="link-btn" onclick="go('E05')">Detay</button></td></tr>
+            <tr><td><strong>B01</strong></td><td>Döküm ve Metal İşleme Tesisi</td><td>2026-10</td><td>05.11.2026</td><td><strong>214,12</strong></td><td><span class="badge b-ok">Onaylandi</span></td><td><button class="link-btn" onclick="go('E05')">Detay</button></td></tr>
+            <tr><td><strong>B05</strong></td><td>Isıl İşlem ve Kaplama Ünitesi</td><td>2026-10</td><td>05.11.2026</td><td><strong>97,68</strong></td><td><span class="badge b-ok">Onaylandi</span></td><td><button class="link-btn" onclick="go('E05')">Detay</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- E-03 -->
+    <section id="E03" class="screen">
+      <div class="crumb">Ana Panel &gt; Dönemlik Beyan ve Kalem Girişi (E-03 — Birim Veri Sorumlusu)</div>
+      <div class="card">
+        <h3>Yeni Tüketim Kalemi Ekle (Canlı tCO₂e ve Eşik Hesaplayıcı)</h3>
+        <div class="form-grid">
+          <div>
+            <label>Emisyon Kategorisi (kategori_adi)</label>
+            <select id="cat" onchange="calc()">
+              <option value="0.00202|60|m3|Kapsam-1">Doğalgaz (Fırın/Isıtma) — 0,00202 tCO₂e/m³ (Eşik: 60)</option>
+              <option value="0.00044|75|kWh|Kapsam-2">Şebeke Elektriği — 0,00044 tCO₂e/kWh (Eşik: 75)</option>
+              <option value="0.00268|35|litre|Kapsam-1">Motorin (Filo) — 0,00268 tCO₂e/L (Eşik: 35)</option>
+              <option value="0.00155|15|litre|Kapsam-1">LPG (Forklift) — 0,00155 tCO₂e/L (Eşik: 15)</option>
+              <option value="0.000105|30|ton-km|Kapsam-3">Dış Lojistik — 0,000105 tCO₂e/ton-km (Eşik: 30)</option>
+              <option value="1.65|80|ton|Kapsam-3">Alüminyum Külçe — 1,65 tCO₂e/ton (Eşik: 80)</option>
+            </select>
+          </div>
+          <div><label>Tüketim Miktarı (tuketim_miktari)</label><input id="qty" type="number" value="31000" oninput="calc()"/></div>
+          <div><label>Kanıt Belge No (kanit_belge_no*)</label><input id="doc" value="DGZ-2026-11-0052"/></div>
+        </div>
+        <div class="form-grid" style="margin-top:12px;">
+          <div><label>Hesaplanan Emisyon (hesaplanan_tco2)</label><input id="res" readonly style="font-weight:800;background:#F1F5F9;"/></div>
+          <div><label>Eşik Durumu (esik_asimi_var)</label><input id="esik" readonly style="font-weight:700;"/></div>
+          <div style="display:flex;align-items:flex-end;gap:8px;"><button class="btn" onclick="addItem()">+ Kalem Ekle</button></div>
+        </div>
+        <div id="e03-msg" class="alert warn"></div>
+        <table id="e03-tbl">
+          <thead><tr><th>Kapsam</th><th>Kategori</th><th>Tüketim</th><th>Kanıt Belge No</th><th>tCO₂e</th><th>Eşik</th><th>Sil</th></tr></thead>
+          <tbody>
+            <tr data-tco2="62.62"><td>Kapsam-1</td><td>Doğalgaz (Fırın/Isıtma)</td><td>31.000 m³</td><td>DGZ-2026-11-0052</td><td><strong>62,6200</strong></td><td><span class="badge b-err">Eşik Aşımı</span></td><td><button class="btn red sm" onclick="delItem(this)">Sil</button></td></tr>
+            <tr data-tco2="72.60"><td>Kapsam-2</td><td>Şebeke Elektriği</td><td>165.000 kWh</td><td>ELK-2026-11-0129</td><td><strong>72,6000</strong></td><td><span class="badge b-ok">Normal</span></td><td><button class="btn red sm" onclick="delItem(this)">Sil</button></td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #E2E8F0;">
+          <div style="font-size:14px;font-weight:800;">Toplam Beyan Emisyonu: <span id="e03-total" style="color:var(--primary);">135,2200 tCO₂e</span></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn sec" onclick="saveDraft()">Taslak Kaydet</button>
+            <button class="btn" onclick="submitDecl()">Doğrulamaya Gönder →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E-04 -->
+    <section id="E04" class="screen">
+      <div class="crumb">Ana Panel &gt; Beyan Doğrulama ve Onay (E-04 — Doğrulama Uzmanı)</div>
+      <div class="card">
+        <h3>Beyan #5 — B01 Döküm ve Metal İşleme Tesisi (2026-11)</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px;">Veri Sorumlusu: Ahmet Yılmaz • Gönderim: 04.12.2026 (Zamanında) • Toplam: <strong>135,22 tCO₂e</strong></p>
+        <div class="alert warn" style="display:block;margin-bottom:12px;">⚠ Doğrulama Uyarısı: Doğalgaz kalemi (62,62 tCO₂e) kategori eşiğini (60,00 tCO₂e) aşmıştır.</div>
+        <label>Karar Gerekçesi (aciklama — Zorunlu, en az 5 karakter*)</label>
+        <textarea id="v-note" rows="3">DGZ-2026-11-0052 faturası ve ek vardiya döküm raporu doğrulandı; onaylanmaya uygundur.</textarea>
+        <div style="margin-top:12px;display:flex;gap:10px;">
+          <button class="btn" onclick="decide('Onaylandi')">✓ Onayla</button>
+          <button class="btn amber" onclick="decide('Revizyon')">↺ Revizyona İade Et</button>
+          <button class="btn red" onclick="decide('Reddedildi')">✕ Reddet</button>
+        </div>
+        <div id="e04-msg" class="alert ok"></div>
+      </div>
+    </section>
+
+    <!-- E-05 -->
+    <section id="E05" class="screen">
+      <div class="crumb">Ana Panel &gt; SKDM Özet ve Hedef Sapma Raporları (E-05 — Sürdürülebilirlik Yöneticisi)</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h3>Tesis Bazlı Onaylı Emisyon vs Aylık Hedef (2026-10)</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="r-kapsam" onchange="filterSkdm()" style="width:150px;">
+              <option value="ALL">Tüm Kapsamlar</option>
+              <option value="Kapsam-1">Kapsam-1</option>
+              <option value="Kapsam-2">Kapsam-2</option>
+              <option value="Kapsam-3">Kapsam-3</option>
+            </select>
+            <button class="btn sec" onclick="exportCsv()">CSV İndir</button>
+            <button class="btn" onclick="window.print()">PDF Yazdır</button>
+          </div>
+        </div>
+        <div class="bar-row"><div class="bar-lbl">B01 Döküm (Hedef: 100)</div><div class="bar-track"><div class="bar-fill" style="width:93%;background:#DC2626;"></div></div><strong>214,12 tCO₂e (%214,1)</strong></div>
+        <div class="bar-row"><div class="bar-lbl">B05 Isıl İşlem (Hedef: 79)</div><div class="bar-track"><div class="bar-fill" style="width:43%;background:#D97706;"></div></div><strong>97,68 tCO₂e (%123,4)</strong></div>
+        <div class="bar-row"><div class="bar-lbl">B02 CNC Kalıp (Hedef: 71)</div><div class="bar-track"><div class="bar-fill" style="width:29%;background:#0F766E;"></div></div><strong>66,22 tCO₂e (%93,5)</strong></div>
+        <div class="bar-row"><div class="bar-lbl">B03 Lojistik (Hedef: 50)</div><div class="bar-track"><div class="bar-fill" style="width:24%;background:#D97706;"></div></div><strong>56,11 tCO₂e (%112,2)</strong></div>
+      </div>
+      <div class="card">
+        <h3>R-01: Tesis ve Kapsam Bazlı SKDM Özet Tablosu (SQL Sorgu 1 Çıktısı)</h3>
+        <table id="skdm-tbl">
+          <thead><tr><th>Birim Kodu</th><th>Tesis Birimi</th><th>Kapsam</th><th>Kalem</th><th>Toplam Emisyon (tCO₂e)</th><th>Aylık Hedef</th></tr></thead>
+          <tbody>
+            <tr data-k="Kapsam-1"><td>B01</td><td>Döküm ve Metal İşleme Tesisi</td><td>Kapsam-1</td><td>1</td><td>56,56</td><td>100,00</td></tr>
+            <tr data-k="Kapsam-2"><td>B01</td><td>Döküm ve Metal İşleme Tesisi</td><td>Kapsam-2</td><td>1</td><td>81,40</td><td>100,00</td></tr>
+            <tr data-k="Kapsam-3"><td>B01</td><td>Döküm ve Metal İşleme Tesisi</td><td>Kapsam-3</td><td>1</td><td>76,16</td><td>100,00</td></tr>
+            <tr data-k="Kapsam-1"><td>B02</td><td>CNC Kalıp ve Talaşlı İmalat</td><td>Kapsam-1</td><td>1</td><td>4,62</td><td>70,83</td></tr>
+            <tr data-k="Kapsam-2"><td>B02</td><td>CNC Kalıp ve Talaşlı İmalat</td><td>Kapsam-2</td><td>1</td><td>61,60</td><td>70,83</td></tr>
+            <tr data-k="Kapsam-1"><td>B03</td><td>Lojistik ve Sevkiyat Merkezi</td><td>Kapsam-1</td><td>1</td><td>30,82</td><td>50,00</td></tr>
+            <tr data-k="Kapsam-3"><td>B03</td><td>Lojistik ve Sevkiyat Merkezi</td><td>Kapsam-3</td><td>1</td><td>25,29</td><td>50,00</td></tr>
+            <tr data-k="Kapsam-1"><td>B05</td><td>Isıl İşlem ve Kaplama Ünitesi</td><td>Kapsam-1</td><td>1</td><td>65,65</td><td>79,17</td></tr>
+            <tr data-k="Kapsam-2"><td>B05</td><td>Isıl İşlem ve Kaplama Ünitesi</td><td>Kapsam-2</td><td>1</td><td>32,03</td><td>79,17</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- E-06 -->
+    <section id="E06" class="screen">
+      <div class="crumb">Ana Panel &gt; Tesis Hedefi ve Emisyon Katsayıları Yönetimi (E-06 — Sürdürülebilirlik Yöneticisi)</div>
+      <div class="card">
+        <h3>Merkezi Emisyon Kategorileri ve Katsayılar (EMISYON_KATEGORISI)</h3>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div><label>Yeni Kategori Adı</label><input id="nc-ad" placeholder="Örn: Atık Yakma"/></div>
+          <div><label>Kapsam / Katsayı</label><div style="display:flex;gap:6px;"><select id="nc-kap"><option>Kapsam-1</option><option>Kapsam-2</option><option>Kapsam-3</option></select><input id="nc-kat" type="number" step="0.00001" placeholder="0.0012"/></div></div>
+          <div style="display:flex;align-items:flex-end;gap:6px;"><input id="nc-esik" type="number" placeholder="Eşik (tCO2e)" style="width:120px;"/><button class="btn" onclick="addCat()">+ Kategori Ekle</button></div>
+        </div>
+        <div id="e06-msg" class="alert ok"></div>
+        <table id="cat-tbl">
+          <thead><tr><th>Kapsam</th><th>Kategori Adı</th><th>Ölçü Birimi</th><th>Katsayı (tCO₂e/birim)</th><th>Doğrulama Eşiği (tCO₂e)</th></tr></thead>
+          <tbody>
+            <tr><td>Kapsam-1</td><td>Doğalgaz (Fırın ve Isıtma)</td><td>m³</td><td>0,002020</td><td>60,00</td></tr>
+            <tr><td>Kapsam-1</td><td>Motorin (Şirket Filosu)</td><td>litre</td><td>0,002680</td><td>35,00</td></tr>
+            <tr><td>Kapsam-1</td><td>LPG (Forklift ve Saha Araçları)</td><td>litre</td><td>0,001550</td><td>15,00</td></tr>
+            <tr><td>Kapsam-2</td><td>Şebeke Elektriği Tüketimi</td><td>kWh</td><td>0,000440</td><td>75,00</td></tr>
+            <tr><td>Kapsam-3</td><td>Dış Lojistik Karayolu Taşıma</td><td>ton-km</td><td>0,000105</td><td>30,00</td></tr>
+            <tr><td>Kapsam-3</td><td>Hammadde (Alüminyum Külçe)</td><td>ton</td><td>1,650000</td><td>80,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Tesis Birimleri ve Yıllık Karbon Hedefleri (TESIS_BIRIMI)</h3>
+        <table>
+          <thead><tr><th>Birim Kodu</th><th>Tesis Birimi</th><th>Lokasyon</th><th>Yıllık Hedef (tCO₂e)</th><th>Aylık Hedef (tCO₂e)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>B01</strong></td><td>Döküm ve Metal İşleme Tesisi</td><td>Adana AOSB - Blok A</td><td>1.200,00</td><td>100,00</td></tr>
+            <tr><td><strong>B02</strong></td><td>CNC Kalıp ve Talaşlı İmalat</td><td>Adana AOSB - Blok B</td><td>850,00</td><td>70,83</td></tr>
+            <tr><td><strong>B03</strong></td><td>Lojistik ve Sevkiyat Merkezi</td><td>Adana AOSB - Blok C</td><td>600,00</td><td>50,00</td></tr>
+            <tr><td><strong>B04</strong></td><td>İdari Merkez ve Ar-Ge Birimi</td><td>Adana AOSB - İdari</td><td>150,00</td><td>12,50</td></tr>
+            <tr><td><strong>B05</strong></td><td>Isıl İşlem ve Kaplama Ünitesi</td><td>Adana AOSB - Blok D</td><td>950,00</td><td>79,17</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn, .role-bar button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('n-'+id).classList.add('active');
+  const tb = document.getElementById('t-'+id);
+  if(tb) tb.classList.add('active');
+}
+function doLogin(){
+  const em = document.getElementById('login-email').value.trim();
+  const pw = document.getElementById('login-pass').value;
+  const msg = document.getElementById('e01-msg');
+  if(!em || !em.includes('@') || !pw){
+    msg.textContent = 'Lütfen geçerli bir kurumsal e-posta ve parola girin.';
+    msg.style.display = 'block';
+    return;
+  }
+  msg.style.display = 'none';
+  go('E02');
+}
+function calc(){
+  const [f, lim] = document.getElementById('cat').value.split('|');
+  const q = parseFloat(document.getElementById('qty').value)||0;
+  const t = (q * parseFloat(f)).toFixed(4);
+  document.getElementById('res').value = t + ' tCO2e';
+  const over = parseFloat(t) > parseFloat(lim);
+  const el = document.getElementById('esik');
+  el.value = over ? '1 — Eşik Aşımı (> ' + lim + ')' : '0 — Normal';
+  el.style.color = over ? '#DC2626' : '#047857';
+}
+function recalcTotal(){
+  let sum = 0;
+  document.querySelectorAll('#e03-tbl tbody tr').forEach(r => { sum += parseFloat(r.dataset.tco2 || '0'); });
+  document.getElementById('e03-total').textContent = sum.toLocaleString('tr-TR', {minimumFractionDigits:4, maximumFractionDigits:4}) + ' tCO₂e';
+}
+function addItem(){
+  const [f, lim, unit, scope] = document.getElementById('cat').value.split('|');
+  const sel = document.getElementById('cat');
+  const cname = sel.options[sel.selectedIndex].text.split('—')[0].trim();
+  const q = parseFloat(document.getElementById('qty').value);
+  const doc = document.getElementById('doc').value.trim();
+  const msg = document.getElementById('e03-msg');
+  if(!q || q <= 0){ msg.className='alert warn'; msg.textContent='Hata (T-03): Tüketim miktarı sıfırdan büyük olmalıdır.'; msg.style.display='block'; return; }
+  if(doc.length < 4){ msg.className='alert warn'; msg.textContent='Hata (T-02): Geçerli bir kanıt belge numarası (en az 4 karakter) zorunludur.'; msg.style.display='block'; return; }
+  msg.style.display='none';
+  const tNum = q * parseFloat(f);
+  const t = tNum.toFixed(4);
+  const over = tNum > parseFloat(lim);
+  const tr = document.createElement('tr');
+  tr.dataset.tco2 = t;
+  tr.innerHTML = `<td>${scope}</td><td>${cname}</td><td>${q.toLocaleString('tr-TR')} ${unit}</td><td>${doc}</td><td><strong>${t}</strong></td><td><span class="badge ${over?'b-err':'b-ok'}">${over?'Eşik Aşımı':'Normal'}</span></td><td><button class="btn red sm" onclick="delItem(this)">Sil</button></td>`;
+  document.querySelector('#e03-tbl tbody').appendChild(tr);
+  recalcTotal();
+}
+function delItem(btn){
+  btn.closest('tr').remove();
+  recalcTotal();
+}
+function saveDraft(){
+  const msg = document.getElementById('e03-msg');
+  msg.className='alert ok';
+  msg.textContent='✓ Beyan taslak olarak kaydedildi (durum = Taslak).';
+  msg.style.display='block';
+}
+function submitDecl(){
+  const rows = document.querySelectorAll('#e03-tbl tbody tr').length;
+  const msg = document.getElementById('e03-msg');
+  if(rows === 0){ msg.className='alert warn'; msg.textContent='En az 1 tüketim kalemi eklemelisiniz.'; msg.style.display='block'; return; }
+  msg.className='alert ok';
+  msg.textContent='✓ Beyan doğrulama kuyruğuna gönderildi (durum = Incelemede).';
+  msg.style.display='block';
+}
+function decide(st){
+  const note = document.getElementById('v-note').value.trim();
+  const msg = document.getElementById('e04-msg');
+  if(note.length < 5){ msg.className='alert warn'; msg.textContent='Hata (T-08): Karar gerekçesi zorunludur (en az 5 karakter).'; msg.style.display='block'; return; }
+  document.getElementById('st-b5').textContent = st;
+  document.getElementById('st-b5').className = 'badge ' + (st==='Onaylandi'?'b-ok':(st==='Revizyon'?'b-rev':'b-err'));
+  msg.className='alert ok';
+  msg.textContent = `✓ Karar kaydedildi: Beyan #5 durumu '${st}' olarak güncellendi ve DOGRULAMA_KAYDI eklendi.`;
+  msg.style.display='block';
+}
+function filterSkdm(){
+  const k = document.getElementById('r-kapsam').value;
+  document.querySelectorAll('#skdm-tbl tbody tr').forEach(r => {
+    r.style.display = (k === 'ALL' || r.dataset.k === k) ? '' : 'none';
+  });
+}
+function exportCsv(){
+  const lines = ['Birim Kodu;Tesis Birimi;Kapsam;Kalem;Toplam tCO2e;Aylik Hedef'];
+  document.querySelectorAll('#skdm-tbl tbody tr').forEach(r => {
+    if(r.style.display !== 'none'){
+      lines.push(Array.from(r.querySelectorAll('td')).map(td => td.textContent.trim()).join(';'));
+    }
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'karbontakip_skdm_ozet.csv'; a.click();
+}
+function addCat(){
+  const ad = document.getElementById('nc-ad').value.trim();
+  const kap = document.getElementById('nc-kap').value;
+  const kat = parseFloat(document.getElementById('nc-kat').value);
+  const esik = parseFloat(document.getElementById('nc-esik').value);
+  const msg = document.getElementById('e06-msg');
+  if(!ad || !kat || kat <= 0 || !esik || esik <= 0){
+    msg.className='alert warn'; msg.textContent='Kategori adı, pozitif katsayı ve doğrulama eşiği zorunludur.'; msg.style.display='block'; return;
+  }
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${kap}</td><td>${ad}</td><td>birim</td><td>${kat.toFixed(6).replace('.',',')}</td><td>${esik.toFixed(2).replace('.',',')}</td>`;
+  document.querySelector('#cat-tbl tbody').appendChild(tr);
+  msg.className='alert ok'; msg.textContent=`✓ '${ad}' kategorisi EMISYON_KATEGORISI tablosuna eklendi.`; msg.style.display='block';
+  document.getElementById('nc-ad').value='';
+}
+calc();
+recalcTotal();
+</script>
+</body>
+</html>
