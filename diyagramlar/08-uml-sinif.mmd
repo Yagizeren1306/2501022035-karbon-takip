@@ -1,0 +1,59 @@
+classDiagram
+    class TesisBirimi {
+        +int birimId
+        +string birimKodu
+        +string birimAdi
+        +string lokasyon
+        +decimal yillikHedefTco2
+        +aylikHedefHesapla() decimal
+    }
+    class Kullanici {
+        +int kullaniciId
+        +string adSoyad
+        +string eposta
+        +string rol
+        +bool aktifMi
+        +yetkiKontrolEt() bool
+    }
+    class EmisyonKategorisi {
+        +int kategoriId
+        +string kapsamKodu
+        +string kategoriAdi
+        +string olcuBirimi
+        +decimal emisyonKatsayisi
+        +decimal dogrulamaEsigiTco2
+        +emisyonHesapla(miktar) decimal
+    }
+    class EmisyonBeyani {
+        +int beyanId
+        +int donemYil
+        +int donemAy
+        +string durum
+        +date sonTeslimTarihi
+        +date gonderimTarihi
+        +toplamTco2Hesapla() decimal
+        +gecikmeKontrolEt() bool
+    }
+    class BeyanKalemi {
+        +int kalemId
+        +decimal tuketimMiktari
+        +decimal hesaplananTco2
+        +string kanitBelgeNo
+        +bool esikAsimiVar
+        +esikKontrolEt() bool
+    }
+    class DogrulamaKaydi {
+        +int dogrulamaId
+        +string karar
+        +string aciklama
+        +date islemTarihi
+        +kararKaydet() void
+    }
+
+    TesisBirimi "1" --> "0..*" Kullanici : çalıştırır
+    TesisBirimi "1" --> "0..*" EmisyonBeyani : hazırlar
+    Kullanici "1" --> "0..*" EmisyonBeyani : gönderir
+    EmisyonBeyani "1" *-- "1..*" BeyanKalemi : içerir
+    EmisyonKategorisi "1" --> "0..*" BeyanKalemi : sınıflandırır
+    EmisyonBeyani "1" --> "0..*" DogrulamaKaydi : denetlenir
+    Kullanici "1" --> "0..*" DogrulamaKaydi : onaylar

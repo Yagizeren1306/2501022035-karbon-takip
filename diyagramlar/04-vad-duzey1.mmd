@@ -1,0 +1,39 @@
+flowchart LR
+    VS["Birim Veri Sorumlusu"]
+    DU["Doğrulama Uzmanı"]
+    SY["Sürdürülebilirlik Yöneticisi"]
+
+    P1(["1.0 Tesis ve<br/>Katsayı Yönetimi"])
+    P2(["2.0 Emisyon Beyanı<br/>Hazırlama"])
+    P3(["3.0 Beyan Doğrulama<br/>ve Onay"])
+    P4(["4.0 SKDM ve Hedef<br/>Raporlama"])
+
+    D1[("D1 Tesis ve Kullanıcılar")]
+    D2[("D2 Emisyon Katsayıları")]
+    D3[("D3 Emisyon Beyanları ve Kalemleri")]
+    D4[("D4 Doğrulama Kayıtları")]
+
+    SY -- "tesis hedefi ve katsayı bilgisi" --> P1
+    P1 -- "tesis ve kullanıcı kaydı" --> D1
+    P1 -- "güncel katsayı ve eşik" --> D2
+
+    VS -- "tüketim verisi ve kanıt belgesi" --> P2
+    D1 -- "birim ve yetki bilgisi" --> P2
+    D2 -- "emisyon katsayısı ve eşik" --> P2
+    P2 -- "yeni veya revize beyan kalemi" --> D3
+    P2 -- "otomatik tCO2e özeti" --> VS
+
+    D3 -- "inceleme bekleyen beyanlar" --> P3
+    D2 -- "doğrulama eşik değeri" --> P3
+    P3 -- "inceleme listesi ve eşik uyarısı" --> DU
+    DU -- "doğrulama kararı ve açıklaması" --> P3
+    P3 -- "güncel beyan durumu" --> D3
+    P3 -- "denetim izi kaydı" --> D4
+    P3 -- "onay veya revizyon bildirimi" --> VS
+
+    SY -- "SKDM rapor talebi" --> P4
+    D1 -- "tesis hedefleri" --> P4
+    D2 -- "kapsam bilgileri" --> P4
+    D3 -- "onaylı beyan verileri" --> P4
+    D4 -- "doğrulama özetleri" --> P4
+    P4 -- "SKDM özet ve hedef sapma raporu" --> SY

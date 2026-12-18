@@ -1,0 +1,10 @@
+flowchart LR
+    R(("Beyan<br/>Kontrolü")) --> C1{"Kanıt belgesi<br/>geçerli mi?"}
+    C1 -- "Hayır" --> A3["Gönderimi Engelle /<br/>Revizyona İade Et"]
+    C1 -- "Evet" --> C2{"tCO2e ><br/>doğrulama eşiği?"}
+    C2 -- "Evet (Eşik Aşımı)" --> C3a{"Son teslim<br/>geçti mi?"}
+    C3a -- "Evet" --> O1["esik_asimi_var = 1<br/>Öncelikli İnceleme +<br/>Yöneticiye Gecikme Bildirimi"]
+    C3a -- "Hayır" --> O2["esik_asimi_var = 1<br/>Öncelikli Doğrulama Kuyruğu"]
+    C2 -- "Hayır (Normal)" --> C3b{"Son teslim<br/>geçti mi?"}
+    C3b -- "Evet" --> O3["Standart Kuyruk +<br/>Gecikme Etiketi"]
+    C3b -- "Hayır" --> O4["Standart Doğrulama Kuyruğu<br/>(Hızlı Onay Öner)"]

@@ -1,0 +1,17 @@
+flowchart LR
+    VS["Birim Veri Sorumlusu"]
+    DU["Doğrulama Uzmanı"]
+    SY["Sürdürülebilirlik Yöneticisi"]
+
+    S0(("0<br/>KarbonTakip<br/>Emisyon Beyan ve<br/>SKDM Sistemi"))
+
+    VS -- "tüketim verisi ve kanıt belgesi" --> S0
+    S0 -- "otomatik tCO2e özeti" --> VS
+    S0 -- "onay veya revizyon bildirimi" --> VS
+
+    S0 -- "inceleme listesi ve eşik uyarısı" --> DU
+    DU -- "doğrulama kararı ve açıklaması" --> S0
+
+    SY -- "tesis hedefi ve katsayı bilgisi" --> S0
+    SY -- "SKDM rapor talebi" --> S0
+    S0 -- "SKDM özet ve hedef sapma raporu" --> SY

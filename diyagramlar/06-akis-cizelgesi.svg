@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 740" width="920" height="740" style="font-family:'Segoe UI', Arial, sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="920" height="740" fill="#ffffff"/>
+  <text x="460.0" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">Akış Çizelgesi — Dönemlik Emisyon Beyanı ve Doğrulama Algoritması</text>
+  <rect x="292" y="48" width="136" height="36" rx="18" fill="#0F4C5C" filter="url(#sh)"/>
+<text x="360" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Başla</text>
+<polygon points="249.0,108.0 499.0,108.0 471.0,148.0 221.0,148.0" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.6" filter="url(#sh)"/>
+<text x="360" y="125.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Dönem, tesis, tüketim miktarı</text>
+<text x="360" y="138.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">ve kanıt belge no gir</text>
+<polygon points="360,170 488,206 360,242 232,206" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7" filter="url(#sh)"/>
+<text x="360" y="202.9" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350F">Aynı birim ve dönem</text>
+<text x="360" y="215.9" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350F">için kayıt var mı?</text>
+<polygon points="596.5,187.0 791.5,187.0 763.5,225.0 568.5,225.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6" filter="url(#sh)"/>
+<text x="680" y="203.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Hata: Mükerrer dönem</text>
+<text x="680" y="216.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">beyanı açılamaz</text>
+<polygon points="360,258 494,294 360,330 226,294" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7" filter="url(#sh)"/>
+<text x="360" y="290.9" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350F">Tüketim &gt; 0 ve kanıt</text>
+<text x="360" y="303.9" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350F">belge no geçerli mi?</text>
+<polygon points="596.5,275.0 791.5,275.0 763.5,313.0 568.5,313.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6" filter="url(#sh)"/>
+<text x="680" y="291.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Hata: Eksik belge veya</text>
+<text x="680" y="304.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">geçersiz tüketim</text>
+<rect x="226.0" y="355.0" width="268" height="42" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6" filter="url(#sh)"/>
+<text x="360" y="373.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">tCO2e = tüketim × katsayı hesapla</text>
+<text x="360" y="386.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Beyan durumunu &#x27;Incelemede&#x27; yap</text>
+<polygon points="360,420 490,456 360,492 230,456" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7" filter="url(#sh)"/>
+<text x="360" y="452.9" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350F">Hesaplanan tCO2e &gt;</text>
+<text x="360" y="465.9" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350F">doğrulama eşiği mi?</text>
+<rect x="65.0" y="507.0" width="210" height="42" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6" filter="url(#sh)"/>
+<text x="170" y="525.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">esik_asimi_var = 1 işaretle</text>
+<text x="170" y="538.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Uzmana öncelikli uyarı gönder</text>
+<rect x="445.0" y="507.0" width="210" height="42" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6" filter="url(#sh)"/>
+<text x="550" y="525.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">esik_asimi_var = 0 işaretle</text>
+<text x="550" y="538.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Standart kuyruğa ekle</text>
+<polygon points="360,574 484,608 360,642 236,608" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7" filter="url(#sh)"/>
+<text x="360" y="604.9" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350F">Doğrulama Uzmanı</text>
+<text x="360" y="617.9" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350F">kararı nedir?</text>
+<rect x="50.0" y="662.0" width="200" height="40" rx="6" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6" filter="url(#sh)"/>
+<text x="150" y="679.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Durum = &#x27;Onaylandi&#x27;</text>
+<text x="150" y="692.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Denetim izi &amp; SKDM havuzu</text>
+<rect x="285.0" y="662.0" width="200" height="40" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+<text x="385" y="679.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Durum = &#x27;Revizyon&#x27;</text>
+<text x="385" y="692.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Birim sorumlusuna bildirim</text>
+<rect x="520.0" y="662.0" width="200" height="40" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6" filter="url(#sh)"/>
+<text x="620" y="679.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Durum = &#x27;Reddedildi&#x27;</text>
+<text x="620" y="692.0" text-anchor="middle" font-size="10" font-weight="600" fill="#0F172A">Yöneticiye eskalasyon</text>
+<rect x="767" y="664" width="136" height="36" rx="18" fill="#334155" filter="url(#sh)"/>
+<text x="835" y="686" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Bitir</text>
+<path d="M 360 84 L 360 107" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 360 148 L 360 169" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 488 206 L 567 206" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<text x="525" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">Evet</text>
+<path d="M 360 242 L 360 257" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="384" y="252" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Hayır</text>
+<path d="M 494 294 L 567 294" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<text x="528" y="286" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">Hayır</text>
+<path d="M 360 330 L 360 354" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="382" y="346" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Evet</text>
+<path d="M 360 397 L 360 419" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 230 456 L 170 456 L 170 506" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<text x="195" y="448" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">Evet</text>
+<path d="M 490 456 L 550 456 L 550 506" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="525" y="448" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Hayır</text>
+<path d="M 170 549 L 170 568 L 360 568 L 360 573" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 550 549 L 550 568 L 360 568 L 360 573" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 236 608 L 150 608 L 150 661" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="185" y="600" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Onaylandı</text>
+<path d="M 360 642 L 360 652 L 385 652 L 385 661" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="408" y="650" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Revizyon</text>
+<path d="M 484 608 L 620 608 L 620 661" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<text x="560" y="600" text-anchor="middle" font-size="9.5" font-weight="700" fill="#DC2626">Reddedildi</text>
+<path d="M 778 206 L 835 206 L 835 663" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<path d="M 778 294 L 835 294" fill="none" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<path d="M 720 682 L 766 682" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M 150 702 L 150 726 L 835 726 L 835 701" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M 385 702 L 385 726" fill="none" stroke="#334155" stroke-width="1.4"/>
+<path d="M 620 702 L 620 726" fill="none" stroke="#334155" stroke-width="1.4"/>
+</svg>

@@ -1,0 +1,64 @@
+erDiagram
+    TESIS_BIRIMI ||--o{ KULLANICI : "çalıştırır"
+    TESIS_BIRIMI ||--o{ EMISYON_BEYANI : "hazırlar"
+    KULLANICI ||--o{ EMISYON_BEYANI : "gönderir"
+    EMISYON_BEYANI ||--|{ BEYAN_KALEMI : "içerir"
+    EMISYON_KATEGORISI ||--o{ BEYAN_KALEMI : "sınıflandırır"
+    EMISYON_BEYANI ||--o{ DOGRULAMA_KAYDI : "denetlenir"
+    KULLANICI ||--o{ DOGRULAMA_KAYDI : "onaylar"
+
+    TESIS_BIRIMI {
+        int birim_id PK
+        string birim_kodu UK
+        string birim_adi
+        string lokasyon
+        decimal yillik_hedef_tco2
+    }
+
+    KULLANICI {
+        int kullanici_id PK
+        int birim_id FK
+        string ad_soyad
+        string eposta UK
+        string rol
+        int aktif_mi
+    }
+
+    EMISYON_KATEGORISI {
+        int kategori_id PK
+        string kapsam_kodu
+        string kategori_adi UK
+        string olcu_birimi
+        decimal emisyon_katsayisi
+        decimal dogrulama_esigi_tco2
+    }
+
+    EMISYON_BEYANI {
+        int beyan_id PK
+        int birim_id FK
+        int kullanici_id FK
+        int donem_yil
+        int donem_ay
+        string durum
+        date son_teslim_tarihi
+        date gonderim_tarihi
+    }
+
+    BEYAN_KALEMI {
+        int kalem_id PK
+        int beyan_id FK
+        int kategori_id FK
+        decimal tuketim_miktari
+        decimal hesaplanan_tco2
+        string kanit_belge_no
+        int esik_asimi_var
+    }
+
+    DOGRULAMA_KAYDI {
+        int dogrulama_id PK
+        int beyan_id FK
+        int dogrulayici_id FK
+        string karar
+        string aciklama
+        date islem_tarihi
+    }

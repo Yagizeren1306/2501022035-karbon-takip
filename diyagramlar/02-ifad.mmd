@@ -1,0 +1,23 @@
+flowchart TD
+    K["0. Karbon Emisyonu Beyan ve<br/>SKDM Yönetim Sistemi (KarbonTakip)"]
+
+    K --> F1["1.0 Tesis ve Katsayı Yönetimi"]
+    K --> F2["2.0 Emisyon Beyanı Hazırlama"]
+    K --> F3["3.0 Beyan Doğrulama ve Onay"]
+    K --> F4["4.0 SKDM ve Hedef Raporlama"]
+
+    F1 --> F11["1.1 Tesis Birimi ve Hedef Tanımlama"]
+    F1 --> F12["1.2 Kullanıcı ve Rol Yönetimi"]
+    F1 --> F13["1.3 Emisyon Kategorisi ve Katsayı Güncelleme"]
+
+    F2 --> F21["2.1 Dönemlik Beyan Kaydı Oluşturma"]
+    F2 --> F22["2.2 Tüketim Kalemi ve Kanıt Belgesi Girme"]
+    F2 --> F23["2.3 Otomatik tCO2e Hesaplama ve Eşik Kontrolü"]
+
+    F3 --> F31["3.1 Beyan ve Kanıt Belgesi İnceleme"]
+    F3 --> F32["3.2 Onay, Revizyon veya Red Kararı Verme"]
+    F3 --> F33["3.3 Denetim İzi Kaydetme ve Bildirim"]
+
+    F4 --> F41["4.1 Tesis ve Kapsam Bazlı Emisyon Özetleme"]
+    F4 --> F42["4.2 Hedef Sapma ve İstisna Raporu Üretme"]
+    F4 --> F43["4.3 Dönemlik SKDM Rapor Çıktısı Hazırlama"]

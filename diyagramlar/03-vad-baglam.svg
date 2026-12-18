@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" style="font-family:'Segoe UI', Arial, sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="920" height="400" fill="#ffffff"/>
+  <text x="460.0" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">Veri Akış Diyagramı (VAD) — Bağlam (0. Düzey)</text>
+  <rect x="295" y="65" width="330" height="280" rx="28" fill="#F0FDFA" stroke="#0F766E" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="460" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">SİSTEM SINIRI</text>
+<rect x="355" y="135" width="210" height="140" rx="24" fill="#0F4C5C" filter="url(#sh)"/>
+<line x1="355" y1="168" x2="565" y2="168" stroke="#5EEAD4" stroke-width="1.2"/>
+<text x="460" y="157" text-anchor="middle" font-size="12" font-weight="700" fill="#99F6E4">0</text>
+<text x="460" y="200.7" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">KarbonTakip</text>
+<text x="460" y="217.7" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Karbon Emisyonu Beyan,</text>
+<text x="460" y="234.7" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Doğrulama ve SKDM</text>
+<text x="460" y="251.7" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Raporlama Sistemi</text>
+<rect x="28" y="155" width="165" height="76" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" filter="url(#sh)"/>
+<text x="110.5" y="189.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Birim Veri</text>
+<text x="110.5" y="204.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Sorumlusu</text>
+<rect x="727" y="82" width="165" height="72" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" filter="url(#sh)"/>
+<text x="809.5" y="114.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Doğrulama</text>
+<text x="809.5" y="129.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Uzmanı</text>
+<rect x="727" y="246" width="165" height="72" fill="#F8FAFC" stroke="#1E293B" stroke-width="2" filter="url(#sh)"/>
+<text x="809.5" y="278.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Sürdürülebilirlik</text>
+<text x="809.5" y="293.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">Yöneticisi</text>
+<line x1="193" y1="170" x2="353" y2="170" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="199" y="146" width="148" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="273" y="159" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">tüketim verisi ve kanıt belgesi</text>
+<line x1="353" y1="197" x2="193" y2="197" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="199" y="181" width="148" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="273" y="194" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">otomatik tCO2e özeti</text>
+<line x1="353" y1="223" x2="193" y2="223" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="199" y="225" width="148" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="273" y="238" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">onay veya revizyon bildirimi</text>
+<line x1="565" y1="150" x2="725" y2="105" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="574" y="97" width="148" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="648" y="110" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">inceleme listesi ve eşik uyarısı</text>
+<line x1="725" y1="134" x2="565" y2="176" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="574" y="157" width="148" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="648" y="170" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">doğrulama kararı ve açıklaması</text>
+<line x1="725" y1="258" x2="565" y2="222" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="574" y="216" width="148" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="648" y="229" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">tesis hedefi ve katsayı bilgisi</text>
+<line x1="725" y1="284" x2="565" y2="248" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="574" y="261" width="148" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="648" y="274" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">SKDM rapor talebi</text>
+<line x1="565" y1="268" x2="725" y2="308" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="574" y="303" width="148" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="648" y="316" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1E293B">SKDM özet ve hedef sapma raporu</text>
+<rect x="28" y="358" width="16" height="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.5"/>
+<text x="50" y="368" font-size="10" fill="#475569">Dış Varlık</text>
+<rect x="135" y="357" width="18" height="14" rx="5" fill="#0F4C5C"/>
+<text x="159" y="368" font-size="10" fill="#475569">Sistem Süreci</text>
+<line x1="255" y1="364" x2="285" y2="364" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="292" y="368" font-size="10" fill="#475569">Veri Akışı (Bağlam ↔ 1. Düzey: 8 dengeli akış)</text>
+</svg>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560" style="font-family:'Segoe UI', Arial, sans-serif;background:#ffffff;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="980" height="560" fill="#ffffff"/>
+  <text x="490.0" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">Veri Akış Diyagramı (VAD) — 1. Düzey (4 Süreç, 4 Veri Deposu, Dengeli)</text>
+  <rect x="165" y="52" width="650" height="465" rx="20" fill="#F8FAFC" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="490" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">SİSTEM SINIRI — KARBONTAKİP (1. SEVİYE VAD)</text>
+<rect x="14" y="210" width="126" height="74" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" filter="url(#sh)"/>
+<text x="77.0" y="243.3" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Birim Veri</text>
+<text x="77.0" y="258.4" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Sorumlusu</text>
+<rect x="840" y="100" width="126" height="68" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" filter="url(#sh)"/>
+<text x="903.0" y="130.3" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Sürdürülebilirlik</text>
+<text x="903.0" y="145.3" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Yöneticisi</text>
+<rect x="840" y="355" width="126" height="68" fill="#FFFFFF" stroke="#1E293B" stroke-width="2" filter="url(#sh)"/>
+<text x="903.0" y="385.4" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Doğrulama</text>
+<text x="903.0" y="400.4" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">Uzmanı</text>
+<rect x="550" y="90" width="165" height="68" rx="12" fill="#FFFFFF" stroke="#0F766E" stroke-width="2" filter="url(#sh)"/>
+<rect x="550" y="90" width="165" height="22" rx="10" fill="#0F766E"/>
+<rect x="550" y="102" width="165" height="10" fill="#0F766E"/>
+<text x="632.5" y="105" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">1.0</text>
+<text x="632.5" y="131.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Tesis ve Katsayı</text>
+<text x="632.5" y="145.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Yönetimi</text>
+<rect x="215" y="200" width="165" height="76" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" filter="url(#sh)"/>
+<rect x="215" y="200" width="165" height="22" rx="10" fill="#0284C7"/>
+<rect x="215" y="212" width="165" height="10" fill="#0284C7"/>
+<text x="297.5" y="215" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2.0</text>
+<text x="297.5" y="245.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Emisyon Beyanı</text>
+<text x="297.5" y="259.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Hazırlama</text>
+<rect x="550" y="348" width="165" height="76" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#sh)"/>
+<rect x="550" y="348" width="165" height="22" rx="10" fill="#D97706"/>
+<rect x="550" y="360" width="165" height="10" fill="#D97706"/>
+<text x="632.5" y="363" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">3.0</text>
+<text x="632.5" y="393.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Beyan Doğrulama</text>
+<text x="632.5" y="407.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">ve Onay</text>
+<rect x="550" y="212" width="165" height="70" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" filter="url(#sh)"/>
+<rect x="550" y="212" width="165" height="22" rx="10" fill="#7C3AED"/>
+<rect x="550" y="224" width="165" height="10" fill="#7C3AED"/>
+<text x="632.5" y="227" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">4.0</text>
+<text x="632.5" y="254.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">SKDM ve Hedef</text>
+<text x="632.5" y="268.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Raporlama</text>
+<rect x="205" y="96" width="205" height="34" fill="#FEF3C7" stroke="none"/>
+<path d="M 410 96 L 205 96 L 205 130 L 410 130" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<line x1="239" y1="96" x2="239" y2="130" stroke="#B45309" stroke-width="1.5"/>
+<text x="222" y="117.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">D1</text>
+<text x="247" y="117.0" font-size="10" font-weight="600" fill="#78350F">Tesis ve Kullanıcılar</text>
+<rect x="205" y="142" width="205" height="34" fill="#FEF3C7" stroke="none"/>
+<path d="M 410 142 L 205 142 L 205 176 L 410 176" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<line x1="239" y1="142" x2="239" y2="176" stroke="#B45309" stroke-width="1.5"/>
+<text x="222" y="163.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">D2</text>
+<text x="247" y="163.0" font-size="10" font-weight="600" fill="#78350F">Emisyon Katsayıları</text>
+<rect x="205" y="358" width="220" height="34" fill="#FEF3C7" stroke="none"/>
+<path d="M 425 358 L 205 358 L 205 392 L 425 392" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<line x1="239" y1="358" x2="239" y2="392" stroke="#B45309" stroke-width="1.5"/>
+<text x="222" y="379.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">D3</text>
+<text x="247" y="379.0" font-size="10" font-weight="600" fill="#78350F">Emisyon Beyanları ve Kalemleri</text>
+<rect x="205" y="442" width="220" height="34" fill="#FEF3C7" stroke="none"/>
+<path d="M 425 442 L 205 442 L 205 476 L 425 476" fill="none" stroke="#B45309" stroke-width="1.8"/>
+<line x1="239" y1="442" x2="239" y2="476" stroke="#B45309" stroke-width="1.5"/>
+<text x="222" y="463.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">D4</text>
+<text x="247" y="463.0" font-size="10" font-weight="600" fill="#78350F">Doğrulama Kayıtları</text>
+<path d="M 140 225 L 213 225" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="130.5" y="205" width="91.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="176" y="216" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">tüketim &amp; kanıt</text>
+<path d="M 213 255 L 140 255" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="141.3" y="258" width="69.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="176" y="269" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">tCO2e özeti</text>
+<path d="M 550 412 L 495 412 L 495 498 L 77 498 L 77 286" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="209.4" y="487" width="161.2" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="290" y="498" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">onay veya revizyon bildirimi</text>
+<path d="M 840 124 L 717 124" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="732.5" y="104" width="91.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="778" y="115" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">hedef &amp; katsayı</text>
+<path d="M 840 156 L 785 156 L 785 232 L 717 232" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="734.1" y="183" width="101.8" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="785" y="194" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">SKDM rapor talebi</text>
+<path d="M 717 264 L 903 264 L 903 170" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="768.7" y="267" width="112.6" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="825" y="278" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">SKDM &amp; sapma raporu</text>
+<path d="M 715 375 L 838 375" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="709.9" y="354" width="134.2" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="777" y="365" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">inceleme &amp; eşik uyarısı</text>
+<path d="M 838 404 L 717 404" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="728.8" y="408" width="96.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="777" y="419" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">karar &amp; açıklama</text>
+<path d="M 550 113 L 412 113" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="434.5" y="93" width="91.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="480" y="104" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">tesis/kullanıcı</text>
+<path d="M 550 144 L 412 156" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="437.2" y="133" width="85.6" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="480" y="144" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">güncel katsayı</text>
+<path d="M 248 130 L 248 198" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<path d="M 310 176 L 310 198" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="272.2" y="178" width="85.6" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="315" y="189" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">katsayı &amp; eşik</text>
+<path d="M 295 276 L 295 356" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="244.1" y="307" width="101.8" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="295" y="318" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">yeni/revize beyan</text>
+<path d="M 425 369 L 548 369" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="435.1" y="349" width="101.8" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="486" y="360" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">bekleyen beyanlar</text>
+<path d="M 548 386 L 427 386" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="448.6" y="387" width="74.8" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="486" y="398" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">güncel durum</text>
+<path d="M 410 165 L 458 165 L 458 355 L 548 355" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<path d="M 610 424 L 610 459 L 427 459" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="474.1" y="447" width="101.8" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="525" y="458" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">denetim izi kaydı</text>
+<path d="M 410 120 L 485 120 L 485 224 L 548 224" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="447.6" y="197" width="74.8" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="485" y="208" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">hedef/kapsam</text>
+<path d="M 425 364 L 515 364 L 515 250 L 548 250" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<rect x="445.2" y="285" width="85.6" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="488" y="296" text-anchor="middle" font-size="9" font-weight="600" fill="#1E293B">onaylı veriler</text>
+<path d="M 425 448 L 530 448 L 530 270 L 548 270" fill="none" stroke="#334155" stroke-width="1.45" marker-end="url(#arr)"/>
+<text x="20" y="544" font-size="10" fill="#475569">Not: D1 → TESIS_BIRIMI, KULLANICI | D2 → EMISYON_KATEGORISI | D3 → EMISYON_BEYANI, BEYAN_KALEMI | D4 → DOGRULAMA_KAYDI</text>
+</svg>

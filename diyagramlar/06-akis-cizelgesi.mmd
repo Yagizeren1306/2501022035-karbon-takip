@@ -1,0 +1,16 @@
+flowchart TD
+    A(["Başla"]) --> B[/"Dönem, tesis, tüketim miktarı ve<br/>kanıt belge no gir"/]
+    B --> C{"Aynı birim ve dönem için<br/>kayıt var mı?"}
+    C -- "Evet" --> X1[/"Hata: Mükerrer dönem beyanı<br/>açılamaz"/] --> Z(["Bitir"])
+    C -- "Hayır" --> D{"Tüketim > 0 ve kanıt<br/>belge no geçerli mi?"}
+    D -- "Hayır" --> X2[/"Hata: Eksik belge veya<br/>geçersiz tüketim miktarı"/] --> Z
+    D -- "Evet" --> E["tCO2e = tüketim × emisyon katsayısı<br/>Beyan durumunu 'Incelemede' yap"]
+    E --> F{"Hesaplanan tCO2e ><br/>doğrulama eşiği mi?"}
+    F -- "Evet" --> G["esik_asimi_var = 1 işaretle<br/>Doğrulama uzmanına öncelikli uyarı gönder"]
+    F -- "Hayır" --> H["esik_asimi_var = 0 işaretle<br/>Standart inceleme kuyruğuna ekle"]
+    G --> I["Doğrulama Uzmanı belge ve tüketim kontrolü yapar"]
+    H --> I
+    I --> J{"Doğrulama kararı<br/>nedir?"}
+    J -- "Onaylandı" --> K1["Durum = 'Onaylandi'<br/>DOGRULAMA_KAYDI ekle"] --> L[/"SKDM rapor havuzuna aktar<br/>ve bildirim gönder"/] --> Z
+    J -- "Revizyon" --> K2["Durum = 'Revizyon'<br/>Gerekçe ile DOGRULAMA_KAYDI ekle"] --> M[/"Birim sorumlusuna<br/>düzeltme bildirimi gönder"/] --> Z
+    J -- "Reddedildi" --> K3["Durum = 'Reddedildi'<br/>Gerekçe ile DOGRULAMA_KAYDI ekle"] --> N[/"Yöneticiye eskalasyon<br/>bildirimi gönder"/] --> Z
